@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>订单生产计划管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+<!-- 导航栏 -->
+<nav class="bg-indigo-700 text-white p-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl font-bold">订单生产计划管理系统</h1>
+    <div>
+        <button id="addOrderBtn" class="px-4 py-2 bg-green-500 rounded hover:bg-green-600 transition duration-200 mr-2"><i class="fas fa-plus-circle"></i> 新增订单</button>
+        <button id="viewReportBtn" class="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600 transition duration-200"><i class="fas fa-chart-bar"> 查看报表</button>
+    </div>
+</nav>
+
+<!-- 订单列表区 -->
+<div class="container mx-auto mt-6 px-4">
+    <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+        <thead class="bg-indigo-600 text-white">
+            <tr>
+                <th class="py-3 px-4 text-left">订单编号</th>
+                <th class="py-3 px-4 text-left">产品名称</th>
+                <th class="py-3 px-4 text-left">颜色</th>
+                <th class="py-3 px-4 text-left">尺码</th>
+                <th class="py-3 px-4 text-right">数量</th>
+                <th class="py-3 px-4 text-right">单价(￥)</th>
+                <th class="py-3 px-4 text-center">状态</th>
+                <th class="py-3 px-4 text-center">操作</th>
+            </tr>
+        </thead>
+        <tbody id="orderTableBody" class="divide-y divide-gray-200">
+            <!-- 动态加载订单项 -->
+        </tbody>
+    </table>
+</div>
+
+<!-- 模态窗口容器 -->
+<div id="modalContainer"></div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

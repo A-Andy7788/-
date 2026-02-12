@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生产进度报告 | 订单生产计划管理系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+<!-- 导航栏 -->
+<nav class="bg-indigo-700 text-white p-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl font-bold">生产进度报告</h1>
+    <a href="index.html" class="text-sm underline hover:text-indigo-200">返回首页</a>
+</nav>
+
+<!-- 报告图表区域 -->
+<div class="container mx-auto mt-6 px-4 grid md:grid-cols-2 gap-6">
+    <canvas id="progressChart" height="300"></canvas>
+    <canvas id="shipmentChart" height="300"></canvas>
+</div>
+
+<!-- 数据详情表 -->
+<div class="container mx-auto mt-6 px-4 pb-8">
+    <h2 class="text-lg font-semibold mb-4">详细数据汇总</h2>
+    <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+        <thead class="bg-indigo-600 text-white">
+            <tr>
+                <th class="py-3 px-4 text-left">订单号</th>
+                <th class="py-3 px-4 text-left">产品名称</th>
+                <th class="py-3 px-4 text-right">下单总量</th>
+                <th class="py-3 px-4 text-right">累计出货</th>
+                <th class="py-3 px-4 text-right">剩余未发</th>
+                <th class="py-3 px-4 text-center">完成率 (%)</th>
+            </tr>
+        </thead>
+        <tbody id="reportTableBody" class="divide-y divide-gray-200">
+            <!-- 动态填充 -->
+        </tbody>
+    </table>
+</div>
+
+<script src="./js/report.js"></script>
+</body>
+</html>
